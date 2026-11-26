@@ -2,6 +2,10 @@
 	"folders": [
 		{
 			"path": "."
+		},
+		{
+			"name": "5003_fin",
+			"path": "5003_fin"
 		}
 	],
 	"settings": {}
