@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LAMBOOZLED! HTML Card Markup Blueprint</title>
+  <!-- 
+    LAMBOOZLED! Card Markup Blueprints & Relational Validation Schema
+    
+    Data Constraints Summary:
+    - Action:   balloon, direction
+    - Context:  suit, cntxt, detail1
+    - Evidence: suit, stance, points, evdnce, advice, observation, detail2
+    - News:     newssite, url, title, author
+  -->
+</head>
+<body>
+
+  <!-- ========================================== -->
+  <!-- 1. EVIDENCE CARD BLUEPRINT                -->
+  <!-- Fields: suit, stance, points, evdnce, advice, observation, detail2 -->
+  <!-- ========================================== -->
+  <article class="card card-evidence"
+           data-card-id="EVI-ALCP"
+           data-card-class="Evidence"
+           data-suit="search"
+           data-stance="FALSE"
+           data-points="1"
+           data-evdnce="ALL-CAPS">
+    
+    <header class="card-header">
+      <span class="badge points">+1</span>
+      <span class="badge stance stance-false">FAKE</span>
+    </header>
+
+    <div class="card-body">
+      <p class="observation">The title includes ALL CAPS.</p>
+      <p class="detail2">Title formatting clue</p>
+    </div>
+
+    <footer class="card-footer">
+      <p class="advice">Fake news titles often rely on ALL CAPS to grab your attention.</p>
+    </footer>
+
+  </article>
+
+
+  <!-- ========================================== -->
+  <!-- 2. CONTEXT CARD BLUEPRINT                 -->
+  <!-- Fields: suit, cntxt, detail1               -->
+  <!-- ========================================== -->
+  <article class="card card-context"
+           data-card-id="CTX-PR"
+           data-card-class="Context"
+           data-suit="prof">
+    
+    <header class="card-header">
+      <h3 class="context-type">Expert Opinion</h3>
+    </header>
+
+    <div class="card-body">
+      <p class="detail1">Check if independent experts or fact-checkers verify this source.</p>
+    </div>
+
+  </article>
+
+
+  <!-- ========================================== -->
+  <!-- 3. NEWS CARD BLUEPRINT                    -->
+  <!-- Fields: newssite, url, title, author       -->
+  <!-- ========================================== -->
+  <article class="card card-news"
+           data-card-id="NWS-alspt"
+           data-card-class="News">
+    
+    <header class="card-header">
+      <span class="news-site">All Sports News</span>
+      <span class="news-url">allsports.wordpress.com</span>
+    </header>
+
+    <div class="card-body">
+      <h2 class="news-title">SHEEP WINS GOLD IN ALL-ANIMAL MARATHON!</h2>
+      <p class="news-author">By B.B. Blacksheep</p>
+    </div>
+
+  </article>
+
+
+  <!-- ========================================== -->
+  <!-- 4. ACTION CARD BLUEPRINT                  -->
+  <!-- Fields: balloon, direction                 -->
+  <!-- ========================================== -->
+  <article class="card card-action"
+           data-card-id="ACT-Sd"
+           data-card-class="Action"
+           data-direction="swap-hand-opponent">
+    
+    <header class="card-header">
+      <span class="badge action-badge">ACTION</span>
+    </header>
+
+    <div class="card-body">
+      <p class="balloon">Swap your entire hand of cards with any chosen opponent!</p>
+    </div>
+
+  </article>
+
+</body>
+</html>
