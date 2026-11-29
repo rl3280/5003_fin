@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>LAMBOOZLED! - HTML Card Markup Blueprint (11-29)</title>
+</head>
+<body>
+
+  <!-- ====================================================================
+       1. ACTION CARD BLUEPRINT
+       Allowed fields: balloon, direction
+       Relational Engine Metadata: data-direction
+       ==================================================================== -->
+  <article class="card card-action"
+           data-card-id="ACT-Sd"
+           data-card-class="Action"
+           data-direction="Play this card immediately in response to another player's Action Card to cancel its effects.">
+    <div class="card-body">
+      <h2 class="balloon">Shutdown!</h2>
+      <p class="direction">Play this immediately in response to another player's Action Card to cancel its effects.</p>
+    </div>
+  </article>
+
+
+  <!-- ====================================================================
+       2. CONTEXT CARD BLUEPRINT
+       Allowed fields: cntxt, detail1
+       Relational Engine Metadata: data-suit
+       ==================================================================== -->
+  <article class="card card-context"
+           data-card-id="CTX-PR"
+           data-card-class="Context"
+           data-suit="prof">
+    <header class="card-header">
+      <span class="context-label">Information available this round:</span>
+      <h2 class="cntxt">Expert Opinion</h2>
+    </header>
+    <div class="card-body">
+      <p class="detail1">Ask an expert! Talking to experts or using fact-checking websites can help you determine if the news is real or fake.</p>
+    </div>
+  </article>
+
+
+  <!-- ====================================================================
+       3. NEWS CARD BLUEPRINT
+       Allowed fields: newssite, url, title, author
+       Relational Engine Metadata: data-card-id, data-card-class
+       ==================================================================== -->
+  <article class="card card-news"
+           data-card-id="NWS-alspt"
+           data-card-class="News">
+    <header class="card-header">
+      <span class="newssite">ALLSPORTS</span>
+      <span class="url">http://allsports.wordpress.com</span>
+    </header>
+    <div class="card-body">
+      <h2 class="title">Wimbleton? More like Wimble-DON'T: The shocking truth behind Green Meadows' star player</h2>
+      <p class="author">by A. Yearling</p>
+    </div>
+  </article>
+
+
+  <!-- ====================================================================
+       4. EVIDENCE CARD TYPE A BLUEPRINT (Internal Clue / Universal / suit: NULL)
+       Allowed fields: observation, detail2
+       Relational Engine Metadata: data-card-id, data-card-class
+       ==================================================================== -->
+  <article class="card card-evidence"
+           data-card-id="EVI-ALCP"
+           data-card-class="Evidence">
+    <div class="card-body">
+      <p class="observation">The title includes ALL CAPS.</p>
+      <p class="detail2">Fake news titles often rely on ALL CAPS to grab your attention.</p>
+    </div>
+  </article>
+
+
+  <!-- ====================================================================
+       5. EVIDENCE CARD TYPE B BLUEPRINT (Contextual Clue / suit: Populated)
+       Allowed fields: evdnce, advice
+       Relational Engine Metadata: data-suit (must match active Context Card data-suit)
+       ==================================================================== -->
+  <article class="card card-evidence"
+           data-card-id="EVI-PR-lbr"
+           data-card-class="Evidence"
+           data-suit="prof">
+    <div class="card-body">
+      <p class="evdnce">The school librarian said this story is real.</p>
+    </div>
+    <footer class="card-footer">
+      <p class="advice">Asking an expert is one of the best ways to determine if a story is real or fake.</p>
+    </footer>
+  </article>
+
+</body>
+</html>
