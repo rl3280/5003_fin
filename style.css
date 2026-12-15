@@ -357,6 +357,31 @@ p {
   background: #f9fffc;
 }
 
+.card-evidence .card-media {
+  height: 20%;
+  max-height: 48px;
+  margin-bottom: 0.3rem;
+  text-align: center;
+}
+
+.has-showdown .hand-slots .card-evidence {
+  padding: 0.4rem;
+}
+
+.has-showdown .hand-slots .card-evidence .card-media {
+  height: 16px;
+  margin-bottom: 0;
+}
+
+.has-showdown .hand-slots .card-evidence .card-badges,
+.has-showdown .hand-slots .card-evidence .evdnce {
+  margin-bottom: 0.1rem;
+}
+
+.has-showdown .hand-slots .card-evidence .badge {
+  padding-block: 0.1rem;
+}
+
 .card-badges {
   display: flex;
   justify-content: space-between;
