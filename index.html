@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LAMBOOZLED! Variant B</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <main class="game-board" aria-label="LAMBOOZLED! game board">
+    <section class="table-zone" aria-label="News and context">
+      <header class="opponent-strip">
+        <h1>LAMBOOZLED!</h1>
+        <p id="round-label" class="preview-label"></p>
+        <div id="opponents" class="opponents" aria-label="Opponents"></div>
+      </header>
+      <div class="table-cards">
+        <section class="card-group news-group" aria-labelledby="news-heading">
+          <h2 id="news-heading">News</h2>
+          <div id="active-news" class="news-slot"></div>
+        </section>
+        <section class="card-group context-group" aria-labelledby="context-heading">
+          <h2 id="context-heading">Context</h2>
+          <div id="active-contexts" class="context-slots"></div>
+        </section>
+      </div>
+    </section>
+
+    <section class="player-zone" aria-label="Player area">
+      <div class="action-strip">
+        <div>
+          <h2 id="turn-heading">Your turn</h2>
+          <p id="status" role="status">Loading the game engine...</p>
+        </div>
+        <div id="actions" class="actions" aria-label="Game controls"></div>
+      </div>
+      <section id="detail-panel" class="detail-panel" aria-label="Round details" hidden></section>
+      <section class="hand-group" aria-labelledby="hand-heading">
+        <div class="hand-header">
+          <h2 id="hand-heading">Your hand</h2>
+          <div id="hand-pages" class="hand-pages" aria-label="Hand pages"></div>
+        </div>
+        <div id="player-hand" class="hand-slots"></div>
+      </section>
+    </section>
+
+    <section id="card-registry" hidden>
+      <article class="card card-context" data-card-id="CTX-AD" data-class="Context" data-suit="angel_devil" data-stance="" data-points="0" data-count="1" data-feature="">
+        <header class="card-header"><h2 class="cntxt">Source&apos;s Reputation Profile</h2></header>
+        <div class="card-media"><img src="./svg/angel-devil.svg" alt="" aria-hidden="true" class="card-illustration"></div>
+        <div class="card-body"><p class="detail1">What are others saying about this source? Like sheep, news sources have reputations. Some are naughty, some are nice.</p></div>
+      </article>
+      <article class="card card-context" data-card-id="CTX-HD" data-class="Context" data-suit="herd" data-stance="" data-points="0" data-count="1" data-feature="">
+        <header class="card-header"><h2 class="cntxt">Other News Sources</h2></header>
+        <div class="card-media"><img src="./svg/other-news.svg" alt="" aria-hidden="true" class="card-illustration"></div>
+        <div class="card-body"><p class="detail1">News spreads fast! Check to see if multiple news sources have covered the story.</p></div>
+      </article>
+      <article class="card card-context" data-card-id="CTX-HW" data-class="Context" data-suit="highwire" data-stance="" data-points="0" data-count="1" data-feature="">
+        <header class="card-header"><h2 class="cntxt">Source&apos;s Previous Posts</h2></header>
+        <div class="card-media"><img src="./svg/highwire.svg" alt="" aria-hidden="true" class="card-illustration"></div>
+        <div class="card-body"><p class="detail1">What else have they posted? Sources that post the same kind of content are more likely to be biased.</p></div>
+      </article>
+      <article class="card card-context" data-card-id="CTX-MR" data-class="Context" data-suit="mirror" data-stance="" data-points="0" data-count="1" data-feature="">
+        <header class="card-header"><h2 class="cntxt">Reverse Image Search</h2></header>
+        <div class="card-media"><img src="./svg/mirror.svg" alt="" aria-hidden="true" class="card-illustration"></div>
+        <div class="card-body"><p class="detail1">If a story contains images, where do they come from? Use a Google reverse image search to see if the image was manipulated or taken out of context.</p></div>
+      </article>
+      <article class="card card-context" data-card-id="CTX-MS" data-class="Context" data-suit="mouse" data-stance="" data-points="0" data-count="1" data-feature="">
+        <header class="card-header"><h2 class="cntxt">Source&apos;s Full Website</h2></header>
+        <div class="card-media"><img src="./svg/website.svg" alt="" aria-hidden="true" class="card-illustration"></div>
+        <div class="card-body"><p class="detail1">Do they even have a website? Check the full website of the source to see if you can actually trust it.</p></div>
+      </article>
+      <article class="card card-context" data-card-id="CTX-PR" data-class="Context" data-suit="prof" data-stance="" data-points="0" data-count="1" data-feature="">
+        <header class="card-header"><h2 class="cntxt">Expert Opinion</h2></header>
+        <div class="card-media"><img src="./svg/expert.svg" alt="" aria-hidden="true" class="card-illustration"></div>
+        <div class="card-body"><p class="detail1">Ask an expert! Talking to experts or using fact-checking websites can help you determine if the news is real or fake.</p></div>
+      </article>
+      <article class="card card-context" data-card-id="CTX-SR" data-class="Context" data-suit="search" data-stance="" data-points="0" data-count="1" data-feature="">
+        <header class="card-header"><h2 class="cntxt">Evidence Trail</h2></header>
+        <div class="card-media"><img src="./svg/evidence.svg" alt="" aria-hidden="true" class="card-illustration"></div>
+        <div class="card-body"><p class="detail1">What&apos;s the evidence? Following the evidence trail and check whether the news story includes credible sources to support its claims.</p></div>
+      </article>
+      <article class="card card-context" data-card-id="CTX-UP" data-class="Context" data-suit="up_down" data-stance="" data-points="0" data-count="1" data-feature="">
+        <header class="card-header"><h2 class="cntxt">Source&apos;s Social Media Profile</h2></header>
+        <div class="card-media"><img src="./svg/up-down.svg" alt="" aria-hidden="true" class="card-illustration"></div>
+        <div class="card-body"><p class="detail1">Check for that check mark! A check mark on a source&apos;s social media profile means the account has been verified.</p></div>
+      </article>
+      <article class="card card-evidence" data-card-id="EVI-AD-fk" data-class="Evidence" data-suit="angel_devil" data-stance="false" data-points="2" data-count="1" data-feature="">
+        <div class="card-badges"><span class="badge badge-stance">FAKE</span><span class="badge badge-points">+2</span></div>
+        <div class="card-media"><img src="./svg/angel-devil.svg" alt="Matches Source&apos;s Reputation Profile Context card" class="card-illustration"></div>
+        <div class="card-body"><p class="evdnce">This source has been known to publish fake news in the past.</p><p class="detail2"></p><p class="advice">Google the name of the source + &quot;fake news&quot; to see if they have a history of publishing fake news.</p></div>
+      </article>
+      <article class="card card-evidence" data-card-id="EVI-AD-fkn" data-class="Evidence" data-suit="angel_devil" data-stance="true" data-points="2" data-count="1" data-feature="">
+        <div class="card-badges"><span class="badge badge-stance">REAL</span><span class="badge badge-points">+2</span></div>
+        <div class="card-media"><img src="./svg/angel-devil.svg" alt="Matches Source&apos;s Reputation Profile Context card" class="card-illustration"></div>
+        <div class="card-body"><p class="evdnce">This source is not known to publish fake news stories.</p><p class="detail2"></p><p class="advice">Google the name of the source + &quot;fake news&quot; to see if they have a history of publishing fake news.</p></div>
+      </article>
+      <article class="card card-evidence" data-card-id="EVI-AD-fkns" data-class="Evidence" data-suit="angel_devil" data-stance="false" data-points="2" data-count="1" data-feature="">
+        <div class="card-badges"><span class="badge badge-stance">FAKE</span><span class="badge badge-points">+2</span></div>
+        <div class="card-media"><img src="./svg/angel-devil.svg" alt="Matches Source&apos;s Reputation Profile Context card" class="card-illustration"></div>
+        <div class="card-body"><p class="evdnce">This source appears on a list of fake news sites.</p><p class="detail2"></p><p class="advice">Fact-checking websites keep a record of suspicious sources.</p></div>
+      </article>
+      <article class="card card-evidence" data-card-id="EVI-AD-sspn" data-class="Evidence" data-suit="angel_devil" data-stance="true" data-points="2" data-count="1" data-feature="">
+        <div class="card-badges"><span class="badge badge-stance">REAL</span><span class="badge badge-points">+2</span></div>
+        <div class="card-media"><img src="./svg/angel-devil.svg" alt="Matches Source&apos;s Reputation Profile Context card" class="card-illustration"></div>
+        <div class="card-body"><p class="evdnce">This source has not been marked as suspicious.</p><p class="detail2"></p><p class="advice">Fact-checking websites keep a record of suspicious sources.</p></div>
+      </article>
+      <article class="card card-evidence" data-card-id="EVI-AD-str" data-class="Evidence" data-suit="angel_devil" data-stance="false" data-points="2" data-count="1" data-feature="">
+        <div class="card-badges"><span class="badge badge-stance">FAKE</span><span class="badge badge-points">+2</span></div>
+        <div class="card-media"><img src="./svg/angel-devil.svg" alt="Matches Source&apos;s Reputation Profile Context card" class="card-illustration"></div>
+        <div class="card-body"><p class="evdnce">this is a satirical new site.</p><p class="detail2"></p><p class="advice">satirical sites usually include a disclaimer, or are marked as satirical by other sources</p></div>
+      </article>
+      <article class="card card-evidence" data-card-id="EVI-AD-strn" data-class="Evidence" data-suit="angel_devil" data-stance="true" data-points="2" data-count="1" data-feature="">
+        <div class="card-badges"><span class="badge badge-stance">REAL</span><span class="badge badge-points">+2</span></div>
+        <div class="card-media"><img src="./svg/angel-devil.svg" alt="Matches Source&apos;s Reputation Profile Context card" class="card-illustration"></div>
+        <div class="card-body"><p class="evdnce">this source is not a satirical new site.</p><p class="detail2"></p><p class="advice">Satirical sites usually include a disclaimer, or are marked as satirical by other sources.</p></div>
+      </article>
+      <article class="card card-evidence" data-card-id="EVI-HD-nbdy" data-class="Evidence" data-suit="herd" data-stance="false" data-points="3" data-count="1" data-feature="">
+        <div class="card-badges"><span class="badge badge-stance">FAKE</span><span class="badge badge-points">+3</span></div>
+        <div class="card-media"><img src="./svg/other-news.svg" alt="Matches Other News Sources Context card" class="card-illustration"></div>
+        <div class="card-body"><p class="evdnce">Nobody else has written about this.</p><p class="detail2"></p><p class="advice">if a story has been reported by multiple news outlets, including reputable sources, it&apos;s probably legit.</p></div>
+      </article>
+      <article class="card card-evidence" data-card-id="EVI-HD-fkot" data-class="Evidence" data-suit="herd" data-stance="false" data-points="3" data-count="1" data-feature="">
+        <div class="card-badges"><span class="badge badge-stance">FAKE</span><span class="badge badge-points">+3</span></div>
+        <div class="card-media"><img src="./svg/other-news.svg" alt="Matches Other News Sources Context card" class="card-illustration"></div>
+        <div class="card-body"><p class="evdnce">This story appears on other fake news sites, but nowhere else.</p><p class="detail2"></p><p class="advice">If a story has been reported by multiple news outlets, including reputable sources, it&apos;s probably legit.</p></div>
+      </article>
+      <article class="card card-evidence" data-card-id="EVI-HD-mnst" data-class="Evidence" data-suit="herd" data-stance="true" data-points="3" data-count="1" data-feature="">
+        <div class="card-badges"><span class="badge badge-stance">REAL</span><span class="badge badge-points">+3</span></div>
+        <div class="card-media"><img src="./svg/other-news.svg" alt="Matches Other News Sources Context card" class="card-illustration"></div>
+        <div class="card-body"><p class="evdnce">Several mainstream sources have written about this story too.</p><p class="detail2"></p><p class="advice">If a story has been reported by multiple news outlets, including reputable sources, it&apos;s probably legit.</p></div>
+      </article>
+      <article class="card card-evidence" data-card-id="EVI-HD-othr" data-class="Evidence" data-suit="herd" data-stance="true" data-points="3" data-count="1" data-feature="">
+        <div class="card-badges"><span class="badge badge-stance">REAL</span><span class="badge badge-points">+3</span></div>
+        <div class="card-media"><img src="./svg/other-news.svg" alt="Matches Other News Sources Context card" class="card-illustration"></div>
+        <div class="card-body"><p class="evdnce">This story has been reported by other trustworthy news outlets.</p><p class="detail2"></p><p class="advice">If a story has been reported by multiple news outlets, including reputable sources, it&apos;s probably legit.</p></div>
+      </article>
+      <article class="card card-evidence" data-card-id="EVI-HW-attk" data-class="Evidence" data-suit="highwire" data-stance="false" data-points="2" data-count="1" data-feature="">
+        <div class="card-badges"><span class="badge badge-stance">FAKE</span><span class="badge badge-points">+2</span></div>
+        <div class="card-media"><img src="./svg/highwire.svg" alt="Matches Source&apos;s Previous Posts Context card" class="card-illustration"></div>
+        <div class="card-body"><p class="evdnce">This source is always attacking the same sheep.</p><p class="detail2"></p><p class="advice">Sources that post the same kind of content all the time are less likely to be balanced and unbiased.</p></div>
+      </article>
+      <article class="card card-evidence" data-card-id="EVI-HW-dvrs" data-class="Evidence" data-suit="highwire" data-stance="true" data-points="2" data-count="1" data-feature="">
+        <div class="card-badges"><span class="badge badge-stance">REAL</span><span class="badge badge-points">+2</span></div>
+        <div class="card-media"><img src="./svg/highwire.svg" alt="Matches Source&apos;s Previous Posts Context card" class="card-illustration"></div>
+        <div class="card-body"><p class="evdnce">This source posts diverse content and doesn&#x27;t seem to be siding with anyone.</p><p class="detail2"></p><p class="advice">Sources that post the same kind of content all the time are less likely to be balanced and unbiased.</p></div>
+      </article>
+      <article class="card card-evidence" data-card-id="EVI-HW-smlr" data-class="Evidence" data-suit="highwire" data-stance="false" data-points="2" data-count="1" data-feature="">
+        <div class="card-badges"><span class="badge badge-stance">FAKE</span><span class="badge badge-points">+2</span></div>
+        <div class="card-media"><img src="./svg/highwire.svg" alt="Matches Source&apos;s Previous Posts Context card" class="card-illustration"></div>
+        <div class="card-body"><p class="evdnce">Everything this source posts is very similar.</p><p class="detail2"></p><p class="advice">Sources that post the same kind of content all the time are less likely to be balanced and unbiased.</p></div>
+      </article>
+      <article class="card card-evidence" data-card-id="EVI-HW-vrty" data-class="Evidence" data-suit="highwire" data-stance="true" data-points="2" data-count="1" data-feature="">
+        <div class="card-badges"><span class="badge badge-stance">REAL</span><span class="badge badge-points">+2</span></div>
+        <div class="card-media"><img src="./svg/highwire.svg" alt="Matches Source&apos;s Previous Posts Context card" class="card-illustration"></div>
+        <div class="card-body"><p class="evdnce">This source shares news from a variety of perspectives.</p><p class="detail2"></p><p class="advice">Sources that post the same kind of content all the time are less likely to be balanced and unbiased.</p></div>
+      </article>
+      <article class="card card-evidence" data-card-id="EVI-MR-octxn" data-class="Evidence" data-suit="mirror" data-stance="true" data-points="3" data-count="1" data-feature="">
+        <div class="card-badges"><span class="badge badge-stance">REAL</span><span class="badge badge-points">+3</span></div>
+        <div class="card-media"><img src="./svg/mirror.svg" alt="Matches Reverse Image Search Context card" class="card-illustration"></div>
+        <div class="card-body"><p class="evdnce">A Google reverse image search found the image in this story was NOT taken out of context.</p><p class="detail2"></p><p class="advice">Fake news stories may include images that were manipulated or taken out of context.</p></div>
+      </article>
+      <article class="card card-evidence" data-card-id="EVI-MR-real" data-class="Evidence" data-suit="mirror" data-stance="true" data-points="3" data-count="1" data-feature="">
+        <div class="card-badges"><span class="badge badge-stance">REAL</span><span class="badge badge-points">+3</span></div>
+        <div class="card-media"><img src="./svg/mirror.svg" alt="Matches Reverse Image Search Context card" class="card-illustration"></div>
+        <div class="card-body"><p class="evdnce">A Google reverse image search found the image in this story is real.</p><p class="detail2"></p><p class="advice">Fake news stories may include images that were manipulated or taken out of context.</p></div>
+      </article>
+      <article class="card card-evidence" data-card-id="EVI-MR-octx" data-class="Evidence" data-suit="mirror" data-stance="false" data-points="3" data-count="1" data-feature="">
+        <div class="card-badges"><span class="badge badge-stance">FAKE</span><span class="badge badge-points">+3</span></div>
+        <div class="card-media"><img src="./svg/mirror.svg" alt="Matches Reverse Image Search Context card" class="card-illustration"></div>
+        <div class="card-body"><p class="evdnce">A Google reverse image search found the image in this story was taken out of context.</p><p class="detail2"></p><p class="advice">Fake news stories may include images that were manipulated or taken out of context.</p></div>
+      </article>
+      <article class="card card-evidence" data-card-id="EVI-MR-mnpl" data-class="Evidence" data-suit="mirror" data-stance="false" data-points="3" data-count="1" data-feature="">
+        <div class="card-badges"><span class="badge badge-stance">FAKE</span><span class="badge badge-points">+3</span></div>
+        <div class="card-media"><img src="./svg/mirror.svg" alt="Matches Reverse Image Search Context card" class="card-illustration"></div>
+        <div class="card-body"><p class="evdnce">A Google reverse image search found the image in this story was manipulated.</p><p class="detail2"></p><p class="advice">Fake news stories may include images that were manipulated or taken out of context.</p></div>
+      </article>
+      <article class="card card-evidence" data-card-id="EVI-MS-abt" data-class="Evidence" data-suit="mouse" data-stance="false" data-points="2" data-count="1" data-feature="">
+        <div class="card-badges"><span class="badge badge-stance">FAKE</span><span class="badge badge-points">+2</span></div>
+        <div class="card-media"><img src="./svg/website.svg" alt="Matches Source&apos;s Full Website Context card" class="card-illustration"></div>
+        <div class="card-body"><p class="evdnce">There&#x27;s not much info on this source&#x27;s &quot;About&quot; page.</p><p class="detail2"></p><p class="advice">The &quot;About&quot; page should give you a good idea of the news source&apos;s identity and perspective.</p></div>
+      </article>
+      <article class="card card-evidence" data-card-id="EVI-MS-cnt" data-class="Evidence" data-suit="mouse" data-stance="true" data-points="2" data-count="1" data-feature="">
+        <div class="card-badges"><span class="badge badge-stance">REAL</span><span class="badge badge-points">+2</span></div>
+        <div class="card-media"><img src="./svg/website.svg" alt="Matches Source&apos;s Full Website Context card" class="card-illustration"></div>
+        <div class="card-body"><p class="evdnce">This source&#x27;s website includes a &quot;Contact&quot; page with ways to get in touch.</p><p class="detail2"></p><p class="advice">The website for a legitimate news source should include an informative and professional &quot;Contact&quot; page.</p></div>
+      </article>
+      <article class="card card-evidence" data-card-id="EVI-MS-cntn" data-class="Evidence" data-suit="mouse" data-stance="false" data-points="2" data-count="1" data-feature="">
+        <div class="card-badges"><span class="badge badge-stance">FAKE</span><span class="badge badge-points">+2</span></div>
+        <div class="card-media"><img src="./svg/website.svg" alt="Matches Source&apos;s Full Website Context card" class="card-illustration"></div>
+        <div class="card-body"><p class="evdnce">The website for this source is missing a &quot;Contact&quot; page.</p><p class="detail2"></p><p class="advice">The website for a legitimate news source should include an informative and professional &quot;Contact&quot; page.</p></div>
+      </article>
+      <article class="card card-evidence" data-card-id="EVI-MS-pro" data-class="Evidence" data-suit="mouse" data-stance="true" data-points="2" data-count="1" data-feature="">
+        <div class="card-badges"><span class="badge badge-stance">REAL</span><span class="badge badge-points">+2</span></div>
+        <div class="card-media"><img src="./svg/website.svg" alt="Matches Source&apos;s Full Website Context card" class="card-illustration"></div>
+        <div class="card-body"><p class="evdnce">Their website looks polished and professional.</p><p class="detail2"></p><p class="advice">Browse around and trust your gut! If the source&apos;s website doesn&apos;t feel legit, it probably isn&apos;t.</p></div>
+      </article>
+      <article class="card card-evidence" data-card-id="EVI-MS-sktc" data-class="Evidence" data-suit="mouse" data-stance="false" data-points="2" data-count="1" data-feature="">
+        <div class="card-badges"><span class="badge badge-stance">FAKE</span><span class="badge badge-points">+2</span></div>
+        <div class="card-media"><img src="./svg/website.svg" alt="Matches Source&apos;s Full Website Context card" class="card-illustration"></div>
+        <div class="card-body"><p class="evdnce">Their website feels sketchy.</p><p class="detail2"></p><p class="advice">Browse around and trust your gut! If the source&apos;s website doesn&apos;t feel legit, it probably isn&apos;t.</p></div>
+      </article>
+      <article class="card card-evidence" data-card-id="EVI-MS-wlwtn" data-class="Evidence" data-suit="mouse" data-stance="true" data-points="2" data-count="1" data-feature="">
+        <div class="card-badges"><span class="badge badge-stance">REAL</span><span class="badge badge-points">+2</span></div>
+        <div class="card-media"><img src="./svg/website.svg" alt="Matches Source&apos;s Full Website Context card" class="card-illustration"></div>
+        <div class="card-body"><p class="evdnce">This resource&#x27;s &quot;about&quot; page is informative and well written.</p><p class="detail2"></p><p class="advice">The &quot;About&quot; page should give you a good idea of the news source&apos;s identity and perspective.</p></div>
+      </article>
+      <article class="card card-evidence" data-card-id="EVI-PR-chk" data-class="Evidence" data-suit="prof" data-stance="true" data-points="3" data-count="1" data-feature="">
+        <div class="card-badges"><span class="badge badge-stance">REAL</span><span class="badge badge-points">+3</span></div>
+        <div class="card-media"><img src="./svg/expert.svg" alt="Matches Expert Opinion Context card" class="card-illustration"></div>
+        <div class="card-body"><p class="evdnce">A fact-checking website says this story is real.</p><p class="detail2"></p><p class="advice">Fact-checking websites keep track of widely shared fake news stories.</p></div>
+      </article>
+      <article class="card card-evidence" data-card-id="EVI-PR-chkn" data-class="Evidence" data-suit="prof" data-stance="false" data-points="3" data-count="1" data-feature="">
+        <div class="card-badges"><span class="badge badge-stance">FAKE</span><span class="badge badge-points">+3</span></div>
+        <div class="card-media"><img src="./svg/expert.svg" alt="Matches Expert Opinion Context card" class="card-illustration"></div>
+        <div class="card-body"><p class="evdnce">A fact-checking website says this story is fake.</p><p class="detail2"></p><p class="advice">Fact-checking websites keep track of widely shared fake news stories.</p></div>
+      </article>
+      <article class="card card-evidence" data-card-id="EVI-PR-lbr" data-class="Evidence" data-suit="prof" data-stance="true" data-points="3" data-count="1" data-feature="">
+        <div class="card-badges"><span class="badge badge-stance">REAL</span><span class="badge badge-points">+3</span></div>
+        <div class="card-media"><img src="./svg/expert.svg" alt="Matches Expert Opinion Context card" class="card-illustration"></div>
+        <div class="card-body"><p class="evdnce">The school librarian said this story is real.</p><p class="detail2"></p><p class="advice">Asking an expert is one of the best ways to determine if a story is real or fake.</p></div>
+      </article>
+      <article class="card card-evidence" data-card-id="EVI-PR-lbrn" data-class="Evidence" data-suit="prof" data-stance="false" data-points="3" data-count="1" data-feature="">
+        <div class="card-badges"><span class="badge badge-stance">FAKE</span><span class="badge badge-points">+3</span></div>
+        <div class="card-media"><img src="./svg/expert.svg" alt="Matches Expert Opinion Context card" class="card-illustration"></div>
+        <div class="card-body"><p class="evdnce">The school librarian said this story is fake.</p><p class="detail2"></p><p class="advice">Asking an expert is one of the best ways to determine if a story is real or fake.</p></div>
+      </article>
+      <article class="card card-evidence" data-card-id="EVI-SR-cnfn" data-class="Evidence" data-suit="search" data-stance="false" data-points="3" data-count="1" data-feature="">
+        <div class="card-badges"><span class="badge badge-stance">FAKE</span><span class="badge badge-points">+3</span></div>
+        <div class="card-media"><img src="./svg/evidence.svg" alt="Matches Evidence Trail Context card" class="card-illustration"></div>
+        <div class="card-body"><p class="evdnce">The quotes mentioned in the story cannot be confirmed.</p><p class="detail2"></p><p class="advice">A trustworthy news story should include specific sources that support the claims being made.</p></div>
+      </article>
+      <article class="card card-evidence" data-card-id="EVI-SR-evid" data-class="Evidence" data-suit="search" data-stance="true" data-points="3" data-count="1" data-feature="">
+        <div class="card-badges"><span class="badge badge-stance">REAL</span><span class="badge badge-points">+3</span></div>
+        <div class="card-media"><img src="./svg/evidence.svg" alt="Matches Evidence Trail Context card" class="card-illustration"></div>
+        <div class="card-body"><p class="evdnce">The evidence mentioned in the article confirms this story.</p><p class="detail2"></p><p class="advice">A trustworthy news story should include specific sources that support the claims being made.</p></div>
+      </article>
+      <article class="card card-evidence" data-card-id="EVI-SR-lnk" data-class="Evidence" data-suit="search" data-stance="true" data-points="3" data-count="1" data-feature="">
+        <div class="card-badges"><span class="badge badge-stance">REAL</span><span class="badge badge-points">+3</span></div>
+        <div class="card-media"><img src="./svg/evidence.svg" alt="Matches Evidence Trail Context card" class="card-illustration"></div>
+        <div class="card-body"><p class="evdnce">The links included in this story lead to supporting evidence.</p><p class="detail2"></p><p class="advice">A trustworthy news story should include specific sources that support the claims being made.</p></div>
+      </article>
+      <article class="card card-evidence" data-card-id="EVI-SR-lnkn" data-class="Evidence" data-suit="search" data-stance="false" data-points="3" data-count="1" data-feature="">
+        <div class="card-badges"><span class="badge badge-stance">FAKE</span><span class="badge badge-points">+3</span></div>
+        <div class="card-media"><img src="./svg/evidence.svg" alt="Matches Evidence Trail Context card" class="card-illustration"></div>
+        <div class="card-body"><p class="evdnce">There are no links or supporting evidence included in this story.</p><p class="detail2"></p><p class="advice">A trustworthy news story should include specific sources that support the claims being made.</p></div>
+      </article>
+      <article class="card card-evidence" data-card-id="EVI-SR-trsn" data-class="Evidence" data-suit="search" data-stance="false" data-points="3" data-count="1" data-feature="">
+        <div class="card-badges"><span class="badge badge-stance">FAKE</span><span class="badge badge-points">+3</span></div>
+        <div class="card-media"><img src="./svg/evidence.svg" alt="Matches Evidence Trail Context card" class="card-illustration"></div>
+        <div class="card-body"><p class="evdnce">The quotes mentioned in the story cannot be confirmed.</p><p class="detail2"></p><p class="advice">A trustworthy news story should include specific sources that support the claims being made.</p></div>
+      </article>
+      <article class="card card-evidence" data-card-id="EVI-UP-fb" data-class="Evidence" data-suit="up_down" data-stance="true" data-points="2" data-count="1" data-feature="">
+        <div class="card-badges"><span class="badge badge-stance">REAL</span><span class="badge badge-points">+2</span></div>
+        <div class="card-media"><img src="./svg/up-down.svg" alt="Matches Source&apos;s Social Media Profile Context card" class="card-illustration"></div>
+        <div class="card-body"><p class="evdnce">This source has a verified badge on Facebook.</p><p class="detail2"></p><p class="advice">Verified badges tell you the source is authentic.</p></div>
+      </article>
+      <article class="card card-evidence" data-card-id="EVI-UP-fbn" data-class="Evidence" data-suit="up_down" data-stance="false" data-points="2" data-count="1" data-feature="">
+        <div class="card-badges"><span class="badge badge-stance">FAKE</span><span class="badge badge-points">+2</span></div>
+        <div class="card-media"><img src="./svg/up-down.svg" alt="Matches Source&apos;s Social Media Profile Context card" class="card-illustration"></div>
+        <div class="card-body"><p class="evdnce">This source does NOT have a verified badge on Facebook.</p><p class="detail2"></p><p class="advice">Verified badges tell you the source is authentic.</p></div>
+      </article>
+      <article class="card card-evidence" data-card-id="EVI-UP-inst" data-class="Evidence" data-suit="up_down" data-stance="true" data-points="2" data-count="1" data-feature="">
+        <div class="card-badges"><span class="badge badge-stance">REAL</span><span class="badge badge-points">+2</span></div>
+        <div class="card-media"><img src="./svg/up-down.svg" alt="Matches Source&apos;s Social Media Profile Context card" class="card-illustration"></div>
+        <div class="card-body"><p class="evdnce">This source has a verified badge on Instagram.</p><p class="detail2"></p><p class="advice">Verified badges tell you the source is authentic.</p></div>
+      </article>
+      <article class="card card-evidence" data-card-id="EVI-UP-instn" data-class="Evidence" data-suit="up_down" data-stance="false" data-points="2" data-count="1" data-feature="">
+        <div class="card-badges"><span class="badge badge-stance">FAKE</span><span class="badge badge-points">+2</span></div>
+        <div class="card-media"><img src="./svg/up-down.svg" alt="Matches Source&apos;s Social Media Profile Context card" class="card-illustration"></div>
+        <div class="card-body"><p class="evdnce">This source does NOT have a verified badge on Instagram.</p><p class="detail2"></p><p class="advice">Verified badges tell you the source is authentic.</p></div>
+      </article>
+      <article class="card card-evidence" data-card-id="EVI-UP-twtn" data-class="Evidence" data-suit="up_down" data-stance="false" data-points="2" data-count="1" data-feature="">
+        <div class="card-badges"><span class="badge badge-stance">FAKE</span><span class="badge badge-points">+2</span></div>
+        <div class="card-media"><img src="./svg/up-down.svg" alt="Matches Source&apos;s Social Media Profile Context card" class="card-illustration"></div>
+        <div class="card-body"><p class="evdnce">This source does NOT have a verified badge on Twitter.</p><p class="detail2"></p><p class="advice">Verified badges tell you the source is authentic.</p></div>
+      </article>
+      <article class="card card-evidence" data-card-id="EVI-UP-twt" data-class="Evidence" data-suit="up_down" data-stance="true" data-points="2" data-count="1" data-feature="">
+        <div class="card-badges"><span class="badge badge-stance">REAL</span><span class="badge badge-points">+2</span></div>
+        <div class="card-media"><img src="./svg/up-down.svg" alt="Matches Source&apos;s Social Media Profile Context card" class="card-illustration"></div>
+        <div class="card-body"><p class="evdnce">This source has a verified badge on Twitter.</p><p class="detail2"></p><p class="advice">Verified badges tell you the source is authentic.</p></div>
+      </article>
+      <article class="card card-evidence" data-card-id="EVI-ALCP" data-class="Evidence" data-suit="" data-stance="false" data-points="1" data-count="1" data-feature="has_all_caps">
+        <div class="card-badges"><span class="badge badge-stance">FAKE</span><span class="badge badge-points">+1</span></div>
+        <div class="card-body"><p class="observation">The title includes ALL CAPS</p><p class="detail2">Fake news titles often rely on ALL CAPS to grab your attention.</p><p class="advice"></p></div>
+      </article>
+      <article class="card card-evidence" data-card-id="EVI-byl" data-class="Evidence" data-suit="" data-stance="true" data-points="1" data-count="1" data-feature="has_byline">
+        <div class="card-badges"><span class="badge badge-stance">REAL</span><span class="badge badge-points">+1</span></div>
+        <div class="card-body"><p class="observation">This story includes a byline.</p><p class="detail2">News stories should include a byline that names the author of the story. Be suspicious if a byline is missing.</p><p class="advice"></p></div>
+      </article>
+      <article class="card card-evidence" data-card-id="EVI-byln" data-class="Evidence" data-suit="" data-stance="false" data-points="1" data-count="1" data-feature="missing_byline">
+        <div class="card-badges"><span class="badge badge-stance">FAKE</span><span class="badge badge-points">+1</span></div>
+        <div class="card-body"><p class="observation">This story is missing a byline.</p><p class="detail2">News stories should include a byline that names the author of the story. Be suspicious if a byline is missing.</p><p class="advice"></p></div>
+      </article>
+      <article class="card card-evidence" data-card-id="EVI-dmn" data-class="Evidence" data-suit="" data-stance="true" data-points="1" data-count="1" data-feature="domain_legit">
+        <div class="card-badges"><span class="badge badge-stance">REAL</span><span class="badge badge-points">+1</span></div>
+        <div class="card-body"><p class="observation">The domain doesn&apos;t look suspicious. </p><p class="detail2">URLs for fake news sites often try to imitate trusted sources, or may have uncommon endings.</p><p class="advice"></p></div>
+      </article>
+      <article class="card card-evidence" data-card-id="EVI-dmnn" data-class="Evidence" data-suit="" data-stance="false" data-points="1" data-count="1" data-feature="domain_suspicious">
+        <div class="card-badges"><span class="badge badge-stance">FAKE</span><span class="badge badge-points">+1</span></div>
+        <div class="card-body"><p class="observation">The domain looks suspicious. </p><p class="detail2">URLs for fake news sites often try to imitate trusted sources, or may have uncommon endings.</p><p class="advice"></p></div>
+      </article>
+      <article class="card card-evidence" data-card-id="EVI-drmt" data-class="Evidence" data-suit="" data-stance="false" data-points="1" data-count="1" data-feature="dramatic_punctuation">
+        <div class="card-badges"><span class="badge badge-stance">FAKE</span><span class="badge badge-points">+1</span></div>
+        <div class="card-body"><p class="observation">The title uses dramatic punctuation!!</p><p class="detail2">Fake news stories may use tricks to scandalize or grab your attention.</p><p class="advice"></p></div>
+      </article>
+      <article class="card card-evidence" data-card-id="EVI-grm" data-class="Evidence" data-suit="" data-stance="true" data-points="1" data-count="1" data-feature="grammar_clean">
+        <div class="card-badges"><span class="badge badge-stance">REAL</span><span class="badge badge-points">+1</span></div>
+        <div class="card-body"><p class="observation">I&apos;m not finding any grammar mistakes.</p><p class="detail2">Fake news stories are often low-quality and contain typos or errors.</p><p class="advice"></p></div>
+      </article>
+      <article class="card card-evidence" data-card-id="EVI-grmn" data-class="Evidence" data-suit="" data-stance="false" data-points="1" data-count="1" data-feature="grammar_errors">
+        <div class="card-badges"><span class="badge badge-stance">FAKE</span><span class="badge badge-points">+1</span></div>
+        <div class="card-body"><p class="observation">There are grammar mistakes in this headline.</p><p class="detail2">Fake news stories are often low-quality and contain typos or errors.</p><p class="advice"></p></div>
+      </article>
+      <article class="card card-evidence" data-card-id="EVI-outr" data-class="Evidence" data-suit="" data-stance="false" data-points="1" data-count="1" data-feature="tone_outrage">
+        <div class="card-badges"><span class="badge badge-stance">FAKE</span><span class="badge badge-points">+1</span></div>
+        <div class="card-body"><p class="observation">This story is clearly meant to make you feel outraged.</p><p class="detail2">Real news tries to remain unbiased. Fake news often aims to make you feel angry, outraged, or scared.</p><p class="advice"></p></div>
+      </article>
+      <article class="card card-evidence" data-card-id="EVI-snst" data-class="Evidence" data-suit="" data-stance="false" data-points="1" data-count="1" data-feature="tone_sensational">
+        <div class="card-badges"><span class="badge badge-stance">FAKE</span><span class="badge badge-points">+1</span></div>
+        <div class="card-body"><p class="observation">The title sounds really sensational.</p><p class="detail2">Not all shocking stories are fake, but if it seems sensational, you should be skeptical.</p><p class="advice"></p></div>
+      </article>
+      <article class="card card-evidence" data-card-id="EVI-ttft" data-class="Evidence" data-suit="" data-stance="true" data-points="1" data-count="1" data-feature="title_matter_of_fact">
+        <div class="card-badges"><span class="badge badge-stance">REAL</span><span class="badge badge-points">+1</span></div>
+        <div class="card-body"><p class="observation">The title is straightforward and matter-of-fact. </p><p class="detail2">Real news stories are matter-of-fact, correct, and don&apos;t rely on tricks to grab your attention.</p><p class="advice"></p></div>
+      </article>
+      <article class="card card-evidence" data-card-id="EVI-ttnt" data-class="Evidence" data-suit="" data-stance="true" data-points="1" data-count="1" data-feature="title_no_tricks">
+        <div class="card-badges"><span class="badge badge-stance">REAL</span><span class="badge badge-points">+1</span></div>
+        <div class="card-body"><p class="observation">The title doesn&apos;t include any tricks to grab your attention.</p><p class="detail2">Real news stories are matter-of-fact, correct, and don&apos;t rely on tricks to grab your attention.</p><p class="advice"></p></div>
+      </article>
+      <article class="card card-evidence" data-card-id="EVI-typ" data-class="Evidence" data-suit="" data-stance="false" data-points="1" data-count="1" data-feature="has_typo">
+        <div class="card-badges"><span class="badge badge-stance">FAKE</span><span class="badge badge-points">+1</span></div>
+        <div class="card-body"><p class="observation">There&apos;s a typo in this headline.</p><p class="detail2">Fake news stories are often low-quality and contain typos or errors.</p><p class="advice"></p></div>
+      </article>
+      <article class="card card-evidence" data-card-id="EVI-typs" data-class="Evidence" data-suit="" data-stance="true" data-points="1" data-count="1" data-feature="no_typos">
+        <div class="card-badges"><span class="badge badge-stance">REAL</span><span class="badge badge-points">+1</span></div>
+        <div class="card-body"><p class="observation">I&apos;m not finding any typos.</p><p class="detail2">Fake news stories are often low-quality and contain typos or errors.</p><p class="advice"></p></div>
+      </article>
+      <article class="card card-evidence" data-card-id="EVI-unbs" data-class="Evidence" data-suit="" data-stance="true" data-points="1" data-count="1" data-feature="tone_unbiased">
+        <div class="card-badges"><span class="badge badge-stance">REAL</span><span class="badge badge-points">+1</span></div>
+        <div class="card-body"><p class="observation">This story doesn&apos;t seem like it&apos;s trying to make you feel a certain way.</p><p class="detail2">Real news tries to remain unbiased. Fake news often aims to make you feel angry, outraged, or scared.</p><p class="advice"></p></div>
+      </article>
+      <article class="card card-evidence" data-card-id="EVI-url" data-class="Evidence" data-suit="" data-stance="true" data-points="1" data-count="1" data-feature="url_legit">
+        <div class="card-badges"><span class="badge badge-stance">REAL</span><span class="badge badge-points">+1</span></div>
+        <div class="card-body"><p class="observation">The URL seems legit.</p><p class="detail2">URLs for fake news sites often try to imitate trusted sources, or may have uncommon endings.</p><p class="advice"></p></div>
+      </article>
+      <article class="card card-evidence" data-card-id="EVI-wrd" data-class="Evidence" data-suit="" data-stance="false" data-points="1" data-count="1" data-feature="url_weird_ending">
+        <div class="card-badges"><span class="badge badge-stance">FAKE</span><span class="badge badge-points">+1</span></div>
+        <div class="card-body"><p class="observation">The URL has a weird ending.</p><p class="detail2">URLs for fake news sites often try to imitate trusted sources, or may have uncommon endings.</p><p class="advice"></p></div>
+      </article>
+      <article class="card card-news" data-card-id="NWS-alspt" data-class="News" data-suit="" data-stance="" data-points="0" data-count="1" data-feature="has_all_caps,domain_suspicious,url_weird_ending,tone_sensational,has_byline,grammar_clean,no_typos">
+        <header class="card-header"><span class="newssite">ALLSPORTS</span><span class="url">http://allsports.wordpress.com</span></header>
+        <div class="card-body"><h2 class="title">Wimbledon? More like Wimble-DON&apos;T: The shocking truth behind Green Meadows&apos; star player</h2><p class="author">by A. Yearling</p></div>
+      </article>
+      <article class="card card-news" data-card-id="NWS-brntk" data-class="News" data-suit="" data-stance="" data-points="0" data-count="1" data-feature="has_byline,domain_legit,url_legit,grammar_clean,no_typos,title_matter_of_fact,title_no_tricks,tone_unbiased">
+        <header class="card-header"><span class="newssite">BARNTECHNEWS</span><span class="url">http://barntechnews.com</span></header>
+        <div class="card-body"><h2 class="title">The future of sheep bells: Apple releases the iCollar with geolocation features</h2><p class="author">by Baart Fitzgerald</p></div>
+      </article>
+      <article class="card card-news" data-card-id="NWS-celeb" data-class="News" data-suit="" data-stance="" data-points="0" data-count="1" data-feature="domain_suspicious,url_weird_ending,grammar_errors,has_byline,no_typos,tone_unbiased">
+        <header class="card-header"><span class="newssite">CELEBWATCHER</span><span class="url">http://celebwatcher.blogspot.com</span></header>
+        <div class="card-body"><h2 class="title">the flock just got bigger:kim kar-baa-shian is having another lamb</h2><p class="author">by Wooly Yates</p></div>
+      </article>
+      <article class="card card-news" data-card-id="NWS-dlyss" data-class="News" data-suit="" data-stance="" data-points="0" data-count="1" data-feature="has_all_caps,dramatic_punctuation,tone_sensational,has_typo,grammar_errors,has_byline,url_legit">
+        <header class="card-header"><span class="newssite">DAILY SHEEP SPORTS</span><span class="url">www.dailysheepports.net</span></header>
+        <div class="card-body"><h2 class="title">You won&apos;t believe it!!!Rams to trade their STAR PLAYER!</h2><p class="author">by Jim Woolcoat</p></div>
+      </article>
+      <article class="card card-news" data-card-id="NWS-ewe" data-class="News" data-suit="" data-stance="" data-points="0" data-count="1" data-feature="has_byline,domain_legit,url_legit,grammar_clean,no_typos,title_matter_of_fact,title_no_tricks,tone_unbiased">
+        <header class="card-header"><span class="newssite">EWE MAGAZINE</span><span class="url">http://ewemagazine.com</span></header>
+        <div class="card-body"><h2 class="title">Merino wool is the year&apos;s top trend on the Academy Awards red carpet</h2><p class="author">by Baarbaaraa Bates</p></div>
+      </article>
+      <article class="card card-news" data-card-id="NWS-gm" data-class="News" data-suit="" data-stance="" data-points="0" data-count="1" data-feature="missing_byline,has_all_caps,dramatic_punctuation,tone_outrage,tone_sensational,has_typo,grammar_errors,domain_legit,url_legit">
+        <header class="card-header"><span class="newssite">THE GM MIRROR</span><span class="url">www.gmmirror.com</span></header>
+        <div class="card-body"><h2 class="title">Goldie Shearling is a woolf in sheep&apos;s clothing!!!Rival candidate Bruce Bighorn has PROOF!</h2><p class="author"></p></div>
+      </article>
+      <article class="card card-news" data-card-id="NWS-grmdw" data-class="News" data-suit="" data-stance="" data-points="0" data-count="1" data-feature="missing_byline,domain_legit,url_legit,grammar_clean,no_typos,title_matter_of_fact,title_no_tricks,tone_unbiased">
+        <header class="card-header"><span class="newssite">GREEN MEADOWS INQUIRER</span><span class="url">http://greenmeadowsinquirer.com</span></header>
+        <div class="card-body"><h2 class="title">Amelia Shearheart&apos;s jump over the paddock sets a new record for Green Meadows</h2><p class="author"></p></div>
+      </article>
+      <article class="card card-news" data-card-id="NWS-pstfb" data-class="News" data-suit="" data-stance="" data-points="0" data-count="1" data-feature="has_byline,domain_legit,url_legit,grammar_clean,no_typos,title_matter_of_fact,title_no_tricks,tone_unbiased">
+        <header class="card-header"><span class="newssite">PASTURE FOOTBALL NEWS</span><span class="url">http://pfnews.com</span></header>
+        <div class="card-body"><h2 class="title">Despite accusations of bad calls, ref stands by decisions at the Super Baawl</h2><p class="author">by A. Ram</p></div>
+      </article>
+      <article class="card card-news" data-card-id="NWS-rams" data-class="News" data-suit="" data-stance="" data-points="0" data-count="1" data-feature="domain_suspicious,url_weird_ending,tone_sensational,has_byline,grammar_clean,no_typos,title_matter_of_fact">
+        <header class="card-header"><span class="newssite">RAMS FEVER</span><span class="url">http://ramsfever.co</span></header>
+        <div class="card-body"><h2 class="title">Rams star quarterback faked injury, according to anonymous friend.</h2><p class="author">by S. Hoofsmith</p></div>
+      </article>
+      <article class="card card-news" data-card-id="NWS-shen1" data-class="News" data-suit="" data-stance="" data-points="0" data-count="1" data-feature="missing_byline,domain_suspicious,url_weird_ending,dramatic_punctuation,tone_sensational,grammar_errors,no_typos">
+        <header class="card-header"><span class="newssite">SHEEP ENTERTAINMENT</span><span class="url">http://sheepentertainment.com.co</span></header>
+        <div class="card-body"><h2 class="title">New couple alert!!Leaked photos show Rams quarterback visiting Dolly on spider-sheep set!</h2><p class="author"></p></div>
+      </article>
+      <article class="card card-news" data-card-id="NWS-shent" data-class="News" data-suit="" data-stance="" data-points="0" data-count="1" data-feature="has_typo,has_byline,domain_legit,url_legit,grammar_clean,title_matter_of_fact,title_no_tricks,tone_unbiased">
+        <header class="card-header"><span class="newssite">SHEEP ENTERTAINMENT</span><span class="url">http://sheepentertainment.com</span></header>
+        <div class="card-body"><h2 class="title">Newspider-sheep movie currently in production</h2><p class="author">by I.B. Bleating</p></div>
+      </article>
+      <article class="card card-news" data-card-id="NWS-shmus" data-class="News" data-suit="" data-stance="" data-points="0" data-count="1" data-feature="missing_byline,dramatic_punctuation,tone_sensational,has_typo,domain_legit,url_legit,grammar_clean">
+        <header class="card-header"><span class="newssite">SHEEP MUSIC NEWS</span><span class="url">http://sheepmusicnews.com</span></header>
+        <div class="card-body"><h2 class="title">Dolly Baa-rton is giving away free tickets to the Super-Baawl halftime show! Click to clain yours!!!</h2><p class="author"></p></div>
+      </article>
+      <article class="card card-news" data-card-id="NWS-shtek" data-class="News" data-suit="" data-stance="" data-points="0" data-count="1" data-feature="domain_suspicious,url_weird_ending,dramatic_punctuation,tone_outrage,tone_sensational,grammar_errors,has_byline,no_typos">
+        <header class="card-header"><span class="newssite">SHEEP TECH NEWS</span><span class="url">http://sheeptechnews.com.co</span></header>
+        <div class="card-body"><h2 class="title">Newly released icollar can read your mind! Careful what you thinking!!!</h2><p class="author">by E. Grazer</p></div>
+      </article>
+      <article class="card card-news" data-card-id="NWS-whwkl" data-class="News" data-suit="" data-stance="" data-points="0" data-count="1" data-feature="tone_outrage,tone_sensational,has_byline,domain_legit,url_legit,grammar_clean,no_typos">
+        <header class="card-header"><span class="newssite">SHEEP WEEKLY</span><span class="url">http://sheepweekly.com</span></header>
+        <div class="card-body"><h2 class="title">They&apos;ve cloned sheep once, they&apos;ll do it again! Who&apos;s next? Could it be you?</h2><p class="author">by Baartholomew St John</p></div>
+      </article>
+      <article class="card card-news" data-card-id="NWS-grmdp" data-class="News" data-suit="" data-stance="" data-points="0" data-count="1" data-feature="has_byline,domain_legit,url_legit,grammar_clean,no_typos,title_matter_of_fact,title_no_tricks,tone_unbiased">
+        <header class="card-header"><span class="newssite">THE GREEN MEADOWS POST</span><span class="url">http://greenmeadowspost.com</span></header>
+        <div class="card-body"><h2 class="title">Goldie Shearling announces that she&apos;s running for mayor of Green Meadows</h2><p class="author">by B.B. Blacksheep</p></div>
+      </article>
+      <article class="card card-action" data-card-id="ACT-Br" data-class="Action" data-suit="" data-stance="" data-points="0" data-count="1" data-feature="" data-direction="Discard the current News Card and draw a new one, keeping the same Context Cards.">
+        <div class="card-media action-burst-container"><img src="./svg/action.svg" alt="" aria-hidden="true" class="action-burst-bg"><h2 class="balloon">Breaking News!</h2></div>
+        <div class="card-body"><p class="direction">Discard the current News Card and draw a new one, keeping the same Context Cards.</p></div>
+      </article>
+      <article class="card card-action" data-card-id="ACT-Ch" data-class="Action" data-suit="" data-stance="" data-points="0" data-count="1" data-feature="" data-direction="The evidence for this news story has changed.  Swap one of the Context Cards for a new one, while keeping the same News Card.">
+        <div class="card-media action-burst-container"><img src="./svg/action.svg" alt="" aria-hidden="true" class="action-burst-bg"><h2 class="balloon">Changing Evidence!</h2></div>
+        <div class="card-body"><p class="direction">The evidence for this news story has changed.  Swap one of the Context Cards for a new one, while keeping the same News Card.</p></div>
+      </article>
+      <article class="card card-action" data-card-id="ACT-Ex" data-class="Action" data-suit="" data-stance="" data-points="0" data-count="1" data-feature="" data-direction="Flip over another Context Card. This information is now available to use.">
+        <div class="card-media action-burst-container"><img src="./svg/action.svg" alt="" aria-hidden="true" class="action-burst-bg"><h2 class="balloon">Extra Research!</h2></div>
+        <div class="card-body"><p class="direction">Flip over another Context Card. This information is now available to use.</p></div>
+      </article>
+      <article class="card card-action" data-card-id="ACT-D2" data-class="Action" data-suit="" data-stance="" data-points="0" data-count="3" data-feature="" data-direction="Draw two cards from the Evidence/Action Deck.">
+        <div class="card-media action-burst-container"><img src="./svg/action.svg" alt="" aria-hidden="true" class="action-burst-bg"><h2 class="balloon">Draw 2!</h2></div>
+        <div class="card-body"><p class="direction">Draw two cards from the Evidence/Action Deck.</p></div>
+      </article>
+      <article class="card card-action" data-card-id="ACT-Rs" data-class="Action" data-suit="" data-stance="" data-points="0" data-count="2" data-feature="" data-direction="Discard your entire hand and draw 5 new cards.">
+        <div class="card-media action-burst-container"><img src="./svg/action.svg" alt="" aria-hidden="true" class="action-burst-bg"><h2 class="balloon">Reset!</h2></div>
+        <div class="card-body"><p class="direction">Discard your entire hand and draw 5 new cards.</p></div>
+      </article>
+      <article class="card card-action" data-card-id="ACT-Hk" data-class="Action" data-suit="" data-stance="" data-points="0" data-count="2" data-feature="" data-direction="Select a player and trade hands with them.">
+        <div class="card-media action-burst-container"><img src="./svg/action.svg" alt="" aria-hidden="true" class="action-burst-bg"><h2 class="balloon">Hacked!</h2></div>
+        <div class="card-body"><p class="direction">Select a player and trade hands with them.</p></div>
+      </article>
+      <article class="card card-action" data-card-id="ACT-Pk" data-class="Action" data-suit="" data-stance="" data-points="0" data-count="2" data-feature="" data-direction="Select a player and look at their hand. Choose 1 card to take from them.">
+        <div class="card-media action-burst-container"><img src="./svg/action.svg" alt="" aria-hidden="true" class="action-burst-bg"><h2 class="balloon">Take Your Pick!</h2></div>
+        <div class="card-body"><p class="direction">Select a player and look at their hand. Choose 1 card to take from them.</p></div>
+      </article>
+      <article class="card card-action" data-card-id="ACT-Rv" data-class="Action" data-suit="" data-stance="" data-points="0" data-count="2" data-feature="" data-direction="Select a player who must reveal their hand to everyone.">
+        <div class="card-media action-burst-container"><img src="./svg/action.svg" alt="" aria-hidden="true" class="action-burst-bg"><h2 class="balloon">Reveal!</h2></div>
+        <div class="card-body"><p class="direction">Select a player who must reveal their hand to everyone.</p></div>
+      </article>
+      <article class="card card-action" data-card-id="ACT-St" data-class="Action" data-suit="" data-stance="" data-points="0" data-count="2" data-feature="" data-direction="Select a player and take 1 card from their hand, without looking at what they have.">
+        <div class="card-media action-burst-container"><img src="./svg/action.svg" alt="" aria-hidden="true" class="action-burst-bg"><h2 class="balloon">Steal!</h2></div>
+        <div class="card-body"><p class="direction">Select a player and take 1 card from their hand, without looking at what they have.</p></div>
+      </article>
+      <article class="card card-action" data-card-id="ACT-Sk" data-class="Action" data-suit="" data-stance="" data-points="0" data-count="2" data-feature="" data-direction="The next player has to skip their turn.">
+        <div class="card-media action-burst-container"><img src="./svg/action.svg" alt="" aria-hidden="true" class="action-burst-bg"><h2 class="balloon">Skip!</h2></div>
+        <div class="card-body"><p class="direction">The next player has to skip their turn.</p></div>
+      </article>
+      <article class="card card-action" data-card-id="ACT-Mr" data-class="Action" data-suit="" data-stance="" data-points="0" data-count="2" data-feature="" data-direction="If someone plays an Action Card against you, immediately play this card to turn the effect around on them.">
+        <div class="card-media action-burst-container"><img src="./svg/action.svg" alt="" aria-hidden="true" class="action-burst-bg"><h2 class="balloon">Mirror!</h2></div>
+        <div class="card-body"><p class="direction">If someone plays an Action Card against you, immediately play this card to turn the effect around on them.</p></div>
+      </article>
+      <article class="card card-action" data-card-id="ACT-Sd" data-class="Action" data-suit="" data-stance="" data-points="0" data-count="2" data-feature="" data-direction="Play this card immediately in response to another player&apos;s Action Card to cancel its effects.">
+        <div class="card-media action-burst-container"><img src="./svg/action.svg" alt="" aria-hidden="true" class="action-burst-bg"><h2 class="balloon">Shutdown!</h2></div>
+        <div class="card-body"><p class="direction">Play this card immediately in response to another player&apos;s Action Card to cancel its effects.</p></div>
+      </article>
+    </section>
+    <noscript>LAMBOOZLED! requires JavaScript to run.</noscript>
+  </main>
+  <script>
+    import('./js/ui/render.js').then(({ mountGame }) => {
+      mountGame(document.querySelector('.game-board'));
+    }).catch(error => {
+      document.getElementById('status').textContent = 'Could not load the game engine. Check the console; if opening a file, use a local web server.';
+      console.error('Could not load the game engine:', error);
+    });
+  </script>
+</body>
+</html>

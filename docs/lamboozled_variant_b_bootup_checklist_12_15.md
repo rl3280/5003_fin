@@ -24,7 +24,7 @@
    ```
 
 2. **Zero-Server Local Preview:**
-   Open `index.html` using VS Code **Live Server** (or directly in Edge/Chrome). Because the architecture uses **DOM-as-Database** (`index.html` holds all cards with `data-*` attributes) and zero `fetch()` calls, it runs identically over `file://`, `localhost`, and GitHub Pages.
+   Open `index.html` using VS Code **Live Server** or another local web server. The game uses **DOM-as-Database** (`index.html` holds all cards with `data-*` attributes) and never fetches card data. The local server works offline; standard Edge and Chrome block JavaScript module imports when the page is opened directly via `file://`.
 
 3. **Create `.github/copilot-instructions.md`:**
    Save the following project guardrails into `.github/copilot-instructions.md` so GitHub Copilot enforces them automatically on every prompt:
@@ -70,6 +70,7 @@ Open **Copilot Chat (Agent or Edit mode)** and generate **one layer at a time** 
 > *"Read `#file:docs/state-machine.md` and `#file:docs/action-cards-spec.md`. Generate `js/engine/bot.js` (stateless board evaluator + `ACT-Mr`/`ACT-Sd` reaction heuristics) and `js/ui/render.js` wiring click-to-stage cards, targeted Bot pill selection, and the `PEER_CHALLENGE_AND_VOTE` showdown controls for live classroom debate."*
 
 * **Verification Check:** Play one full 5-point game end-to-end against 2 AI Sheep Bots, verifying *Hacked!*, *Mirror!*, *The Drop*, and a peer challenge vote.
+* **Controls:** Select Evidence cards of one stance, or select an Action and its target before playing it. Use the hand page buttons when needed. After a Drop, discuss the displayed claims, select **Challenge Claim**, and mark cards upheld or overruled before confirming the score.
 
 ---
 
