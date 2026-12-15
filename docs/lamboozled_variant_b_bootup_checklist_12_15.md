@@ -14,7 +14,6 @@
    ├── index.html
    ├── style.css
    ├── svg/
-   ├── jpg/
    └── docs/
        ├── pedagogy-constraints.md
        ├── card-taxonomy.md
