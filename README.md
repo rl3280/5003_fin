@@ -1,0 +1,117 @@
+# *LAMBOOZLED!* Digital Edition — Variant B (Classroom A/B Prototype)
+
+A zero-dependency, single-screen (`100dvh`) digital web adaptation of *LAMBOOZLED!* built for offline portability, seamless GitHub Pages syncing, and live classroom media-literacy discourse (**1 Human Investigator vs. 2–3 stateless AI Sheep Bots**).
+
+## 1. Architectural Overview (Wireframe Walkthrough)
+
+The accompanying architecture wireframe ([`5003_fin_wireframe.jpg`](./5003_fin_wireframe.jpg)) maps how four minimal layers fit together inside a single portable HTML file without external `.json` data files or backend servers:
+
+### A. Module Dependency Tree (Left Top)
+
+JavaScript is split into four small, single-responsibility ECMAScript modules mounted from a single bootstrap script in [`index.html`](./index.html):
+
+```text
+render.js          ← UI rendering, click-to-stage cards, & peer debate controls
+  ├── state.js     ← DOM hydration, GameState, & 6-state pedagogical FSM
+  ├── actions.js   ← Literal direction mutations for all 12 ACT-* cards
+  └── bot.js       ← Stateless AI Sheep Bot board evaluator & counter heuristics
+```
+
+* **Bootstrap Entry (`index.html`):**
+
+  ```html
+  <script>
+    import('./render.js').then(({ mountGame }) => {
+      mountGame(document.querySelector('.game-board'));
+    });
+  </script>
+  ```
+
+### B. Persistent Two-Zone `100dvh` Layout ("Solves the Popup Problem")
+
+Instead of hiding the shared table behind modal popups or shrinking cards into unreadable thumbnails, `.game-board` uses CSS Grid locked to the exact viewport height:
+
+```css
+.game-board {
+  height: 100dvh;
+  display: grid;
+}
+```
+
+| Zone | HTML Semantic Container | Contents & Pedagogical Role |
+| :--- | :--- | :--- |
+| **Table Zone** (Top) | `<section class="table-zone">` | `<header class="opponent-strip">` with `#sheepbots` status pills + `<div class="table-cards">` holding the **1 active News Card** (`.news-group`) and **4 active Context Cards** (`.context-group`, slots `1–4`). Keeps shared evidence permanently visible for close cross-referencing. |
+| **Player Zone** (Bottom) | `<section class="player-zone">` | `<div class="action-strip">` (`Controls`, `Details`, `[ Draw ]`, `[ Play Action ]`, `[ DROP EVIDENCE! ]`) + `<section class="hand-group">` (`.hand-slots`) where Evidence cards toggle `.is-selected` for click-to-stage commitment. |
+
+#### Card Component Classes & Styling Note
+
+* `.card-news` — Active 1-point News headline cards
+* `.card-context` — Shared Context suit cards *(Note from wireframe: check for the flagged **purple error** styling mismatch on `.card-context` during your next CSS pass.)*
+* `.card-evidence` — Stance-tagged Evidence cards (`REAL` / `FAKE`)
+* `.card-action` — Non-terminal `ACT-*` cards
+
+### C. Zero-`.json` "DOM-as-Database" Registry (Right Bottom)
+
+All card definitions live directly inside [`index.html`](./index.html) inside a hidden semantic registry:
+
+```html
+<section id="card-registry" hidden>
+  <!-- 91 unique <article class="card"> templates expanding to 101 runtime cards via data-count -->
+</section>
+```
+
+On startup, `state.js` runs:
+
+```js
+export function hydrateDeckFromDOM(registry) { ... }
+```
+
+This eliminates `fetch()` calls and CORS issues so the app runs identically over `file://`, VS Code Live Server, and GitHub Pages.
+
+### D. Pedagogical Finite State Machine (`PHASE`)
+
+The state machine mirrors the **Hobbs & Literat Media Literacy Cycle** using a frozen enum in `state.js`:
+
+```js
+export const PHASE = Object.freeze({
+  BOOT: 'BOOT',
+  INVESTIGATE: 'INVESTIGATE_ECOSYSTEM',
+  GATHER: 'GATHER_AND_STRATEGIZE',
+  REACTION: 'ACTION_REACTION',
+  DROP: 'THE_DROP_ARGUMENT',
+  DEBATE: 'PEER_CHALLENGE_AND_VOTE',
+  SCORING: 'CONSENSUS_SCORING',
+  GAME_OVER: 'GAME_OVER'
+});
+```
+
+1. **`BOOT`** $\rightarrow$ **`INVESTIGATE_ECOSYSTEM`**
+   Hydrates decks from `#card-registry` and performs a **Rule #6 full-deck reshuffle**: deals `1` News Card, `4` Context Cards, and `5` cards per player.
+2. **`GATHER_AND_STRATEGIZE`**
+   Active player chooses:
+   * **Optional — Play `ACTION`:** Enters `ACTION_REACTION` (1-step *Mirror!* / *Shutdown!* check), resolves the card's literal `direction`, and returns to `GATHER_AND_STRATEGIZE` (**Rule #3**: Action cards do not end the turn).
+   * **Option B — Draw 1 Card:** Draws from the deck and advances turn order.
+   * **Option C — Click `"THE DROP!"`:** Locks in staged same-stance cards and advances to showdown.
+3. **`THE_DROP_ARGUMENT`**
+   All players reveal their best valid same-stance Evidence sets side-by-side beneath the table cards.
+4. **`PEER_CHALLENGE_AND_VOTE`**
+   Human classroom debate phase to scrutinize shaky `1-point` News claims and toggle challenged cards as *Upheld* or *Overruled* before tallying.
+5. **`CONSENSUS_SCORING`** $\rightarrow$ **`GAME_OVER`**
+   Awards `+1` round point to the winner (or resolves ties per Rule #5). Loops back to `INVESTIGATE_ECOSYSTEM` until a player reaches `targetScore` (`5` points).
+
+## 2. Project Documentation
+
+* [`AGENTS.md`](./AGENTS.md) — Repository guardrails & Copilot instructions
+* [`docs/pedagogy-constraints.md`](./docs/pedagogy-constraints.md) — Media literacy design principles
+* [`docs/card-taxonomy.md`](./docs/card-taxonomy.md) — Master 101-card registry & ID semantics
+* [`docs/action-cards-spec.md`](./docs/action-cards-spec.md) — Deterministic state mutations for all 12 `ACT-*` cards
+* [`docs/state-machine.md`](./docs/state-machine.md) — Full FSM transitions & stateless AI Sheep Bot heuristic
+* [`docs/bootup-checklist.md`](./docs/bootup-checklist.md) — ThinkPad T14 + VS Code / Copilot build sequence
+
+## 3. Architecture Wireframe
+
+<p align="center">
+<a href="./5003_fin_wireframe.jpg">
+  <img src="./5003_fin_wireframe_sm.png" alt="LAMBOOZLED! Variant B Architecture Wireframe" width="600" />
+  </a>
+</p>
