@@ -2,7 +2,7 @@
 
 ## Goal & Coding Target
 - Build a portable, single-screen (`100dvh`) digital web adaptation of *LAMBOOZLED!* (1 Human Investigator vs. 2–3 stateless AI Sheep Bots + live classroom debate) for GitHub Pages and offline browser execution.
-- Use plain semantic HTML (`index.html`), CSS (`style.css`), and minimal vanilla ES Modules (`/js`).
+- Use plain semantic HTML (`index.html`), CSS (`style.css`), and minimal vanilla  ECMAScript Modules (`/js`).
 - **Zero `.json` files:** Hydrate all 101 cards directly from `<article class="card">` elements in `index.html` (`DOM-as-Database`). Never use `fetch()` for card data.
 
 ## Canonical Specification References
