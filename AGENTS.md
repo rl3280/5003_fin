@@ -14,5 +14,5 @@ Before modifying markup, styles, or game logic, read and strictly follow these f
 
 ## Core Guardrails & Boundaries
 - **Single-Screen Persistent Layout:** Lock viewport to `height: 100dvh; overflow: hidden;` with zero modal popups so the active News Card, 4 Context Cards, and Player Hand stay visible simultaneously.
-- **Relative Asset Paths:** Always use relative paths (`./svg/...`, `./jpg/...`) so assets resolve cleanly on GitHub Pages subpaths.
+- **Relative Asset Paths:** Always use relative paths (`./svg/...`, `./docs/...`) so assets resolve cleanly on GitHub Pages subpaths.
 - **Follow Official Rules:** Refer to [rules.txt](docs/rules.txt) for canonical gameplay mechanics. Do not invent card text, point values, or hidden bot memory.
