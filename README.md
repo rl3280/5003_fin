@@ -113,11 +113,11 @@ export const PHASE = Object.freeze({
 ## 2. Project Documentation
 
 * [`AGENTS.md`](./AGENTS.md) — Repository guardrails & Copilot instructions
-* [`docs/pedagogy-constraints.md`](./docs/pedagogy-constraints.md) — Media literacy design principles
-* [`docs/card-taxonomy.md`](./docs/card-taxonomy.md) — Master 101-card registry & ID semantics
-* [`docs/action-cards-spec.md`](./docs/action-cards-spec.md) — Deterministic state mutations for all 12 `ACT-*` cards
-* [`docs/state-machine.md`](./docs/state-machine.md) — Full FSM transitions & stateless AI Sheep Bot heuristic
-* [`docs/bootup-checklist.md`](./docs/bootup-checklist.md) — ThinkPad T14 + VS Code / Copilot build sequence
+* [`pedagogy-frame`](./docs/lamboozled_pedagogy_frame.md) — Media literacy design principles
+* [`card-taxonomy`](./docs/lamboozled_card_taxonomy_spec.md) — Master 101-card registry & ID semantics
+* [`action-cards`](./docs/lamboozled_action_cards_spec.md) — Deterministic state mutations for all 12 `ACT-*` cards
+* [`state-machine`](./docs/lamboozled_state_machine_spec.md) — Full FSM transitions & stateless AI Sheep Bot heuristic
+* [`bootup-checklist`](./docs/lamboozled_variant_b_bootup_checklist_12_15.md) — ThinkPad T14 + VS Code / Copilot build sequence
 
 ## 3. Architecture Wireframe
 
