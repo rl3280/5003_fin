@@ -5,7 +5,7 @@ A zero-dependency, single-screen (`100dvh`) digital web adaptation of *LAMBOOZLE
 #### *Preface: Notebook ➡︎ Gemini ➡︎ VSCode/CoPilot/GitHub*
 We started by gathering <a href="./docs/lamboozled_research.md">on point academic research articles</a> and stored them in Notebook.
 
-Then, we made three passes on the physical card deck, decomposing its attributes into an <a href="./docs/card_annotations.csv">annotation spreadsheet</a>.  We generated and verified 101 cards using only HTML and CSS.
+Then, we made three passes on the physical card deck, decomposing its attributes into an <a href="./docs/card_annotations.csv">annotation spreadsheet</a>.  So by <a href="./ver1">Version 1</a>, we generated and verified 101 cards using only HTML and CSS.
 
 Then we went over to Gemini to make the spec sheets.  These were documented in <a href="./AGENTS.md">AGENTS.md</a>.
 
