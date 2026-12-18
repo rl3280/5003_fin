@@ -1,5 +1,7 @@
 # *LAMBOOZLED!* Digital Edition — Variant B (Classroom A/B Prototype)
 
+The live version is at <a href="https://ubercrawl.net/5003-fin/" target="_blank">ubercrawl.net</a>
+
 A zero-dependency, single-screen (`100dvh`) digital web adaptation of *LAMBOOZLED!* built for offline portability, seamless GitHub Pages syncing, and live classroom media-literacy discourse (**1 Human Investigator vs. 2–3 stateless AI Sheep Bots**).
 
 #### *Preface: Notebook ➡︎ Gemini ➡︎ VSCode/CoPilot/GitHub*
