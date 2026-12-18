@@ -2,6 +2,17 @@
 
 A zero-dependency, single-screen (`100dvh`) digital web adaptation of *LAMBOOZLED!* built for offline portability, seamless GitHub Pages syncing, and live classroom media-literacy discourse (**1 Human Investigator vs. 2–3 stateless AI Sheep Bots**).
 
+#### *Preface: Notebook ➡︎ Gemini ➡︎ VSCode/CoPilot/GitHub*
+We started by gathering <a href="./docs/lamboozled_research.md">on point academic research articles</a> and stored them in Notebook.
+
+Then, we made three passes on the physical card deck, decomposing its attributes into an <a href="./docs/card_annotations.csv">annotation spreadsheet</a>.  We generated and verified 101 cards using only HTML and CSS.
+
+Then we went over to Gemini to make the spec sheets.  These were documented in <a href="./AGENTS.md">AGENTS.md</a>.
+
+Finally, this work was migrated over to VSCode/CoPilot/GitHub for the actual coding.  A <a href="./docs/lamboozled_variant_b_bootup_checklist_12_15.md">"bootup_checklist"</a> was generated to control the code generation.
+
+What follows is what the AI generated.
+
 ## 1. Architectural Overview (Wireframe Walkthrough)
 
 The accompanying architecture wireframe ([`5003_fin_wireframe.jpg`](./5003_fin_wireframe.jpg)) maps how four minimal layers fit together inside a single portable HTML file without external `.json` data files or backend servers:
